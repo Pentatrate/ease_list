@@ -1,0 +1,32 @@
+{
+	"files": {
+		"config": {
+			"extension": "lua",
+			"load": true
+		},
+		"configOptions": {
+			"extension": "lua",
+			"load": true,
+			"call": true
+		},
+		"easing": {
+			"extension": "lua",
+			"load": true,
+			"call": true
+		},
+		"easeList": {
+			"extension": "lua",
+			"load": true,
+			"call": true
+		},
+		"test": {
+			"extension": "lua",
+			"load": true
+		}
+	},
+	"config": true,
+	"cullConfig": true,
+	"undo": {
+		"easing": true
+	}
+}

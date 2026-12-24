@@ -1,0 +1,36 @@
+[manifest]
+dump_lua = true
+priority = 0
+version = "1.0.0"
+
+# Menu in editor ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''if self.goToBeatDialogue then'''
+payload = '''
+if utilitools.files.ease_list.easeList then utilitools.files.ease_list.easeList(window_flag, inputFlag) end'''
+position = "before"
+target = "states/Editor.lua"
+times = 1
+
+# Log new eases ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''local oLTotal = 0'''
+payload = '''
+if cs and cs.name and cs.name == "Game" and mods.ease_list.config.logNewEases then utilitools.files.ease_list.test() end'''
+position = "after"
+target = "obj/GameManager.lua"
+times = 1
+
+# Save configs ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''self:leave()'''
+payload = '''utilitools.config.save(mods.ease_list)'''
+position = "before"
+target = "states/Editor.lua"
+times = 2

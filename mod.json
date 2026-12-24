@@ -1,0 +1,13 @@
+{
+	"id": "ease_list",
+	"name": "Ease List",
+	"version": "1.0.0",
+	"author": "Pentatrate",
+	"description": "Save snaps between sessions or set their default and cycleable values.",
+	"config": {},
+	"depends": {
+		"utilitools": ">=1.3.28",
+		"undo": ">=2.0.0"
+	},
+	"conflicts": {}
+}
