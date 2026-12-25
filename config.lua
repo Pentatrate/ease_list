@@ -6,7 +6,7 @@ configHelpers.input("tooltips")
 configHelpers.presets.menuButtons()
 configHelpers.presets.updateOptions()
 
-imgui.Separator()
+imgui.SeparatorText("Ease List")
 
 love.keyboard.setTextInput(true)
 
@@ -21,7 +21,11 @@ configHelpers.condTreeNode("Ease List", "easeList", true, true, function()
 	configHelpers.input("easeListUsedVars")
 end)
 
-imgui.Separator()
+imgui.SeparatorText("Per Ease")
+
+configHelpers.input("easeCurrentValues")
+
+imgui.SeparatorText("Advanced")
 
 configHelpers.input("logNewEases")
 configHelpers.input("testKey")

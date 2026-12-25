@@ -14,17 +14,6 @@ position = "before"
 target = "states/Editor.lua"
 times = 1
 
-# Log new eases ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
-[[patches]]
-[patches.pattern]
-match_indent = true
-pattern = '''local oLTotal = 0'''
-payload = '''
-if cs and cs.name and cs.name == "Game" and mods.ease_list.config.logNewEases then utilitools.files.ease_list.test() end'''
-position = "after"
-target = "obj/GameManager.lua"
-times = 1
-
 # Save configs ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
 [[patches]]
 [patches.pattern]
@@ -34,3 +23,43 @@ payload = '''utilitools.config.save(mods.ease_list)'''
 position = "before"
 target = "states/Editor.lua"
 times = 2
+
+# Log new eases ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''local oLTotal = 0'''
+payload = '''if cs and cs.name and cs.name == "Game" and mods.ease_list.config.logNewEases then utilitools.files.ease_list.test() end'''
+position = "after"
+target = "obj/GameManager.lua"
+times = 1
+
+# Fake repeat and (un)tagging buttons ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''if self.selectedEvent then -- selected even might have been destroyed, need to check again'''
+payload = '''
+if self.selectedEvent and self.selectedEvent.type == "ease" then
+	local config = mods.ease_list.config
+	local event = self.selectedEvent
+	local var = event.var
+	local undo = utilitools.files.undo.undo
+	local easing = utilitools.files.ease_list.easing
+	local allEases = ease_list.easeList.unsorted.all
+	if config.easeCurrentValues then
+		imgui.SeparatorText("Ease Values")
+		if allEases[var] ~= nil and var ~= "outline" then
+			local ease = easing.getEase("ease", var, event.time, event.order, undo.indexOf[event] - 1).value
+			if config.easeListRound then
+				if type(ease) == "number" then ease = helpers.round(ease * 1e3) / 1e3 end
+			end
+			imgui.Text("Value at event time: " .. tostring(ease))
+		else
+			imgui.Text("Invalid Ease")
+		end
+	end
+end'''
+position = "before"
+target = "states/Editor.lua"
+times = 1

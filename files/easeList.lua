@@ -72,9 +72,11 @@ local function drawEase(different)
 	if imgui.IsItemClicked(1) then utilitools.string.toClipboard(text) end
 	if imgui.IsItemClicked(2) then
 		if type(easeList.unsorted.all[different]) == "boolean" then
-			cs.placeEvent = "beattoolsEvent;setBoolean;var," .. different .. ",string;enable," .. text .. ",boolean"
+			cs.placeEvent = "event_placing_event;setBoolean;var," .. different .. ",string;enable," .. text .. ",boolean"
+		elseif type(easeList.unsorted.all[different]) == "number" then
+			cs.placeEvent = "event_placing_event;ease;var," .. different .. ",string;value," .. text .. ",number"
 		else
-			cs.placeEvent = "beattoolsEvent;ease;var," .. different .. ",string;value," .. text .. "," .. (type(easeList.unsorted.all[different]) == "number" and "number" or "nil")
+			cs.placeEvent = "event_placing_event;ease;var," .. different .. ",string;value,nil,nil"
 		end
 	end
 

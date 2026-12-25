@@ -7,7 +7,9 @@
 	"config": {},
 	"depends": {
 		"utilitools": ">=1.3.28",
-		"undo": ">=2.0.0"
+		"undo": ">=2.0.1",
+		"event_placing": ">=1.0.0",
+		"ctrl_select": ">=2.0.0"
 	},
 	"conflicts": {}
 }

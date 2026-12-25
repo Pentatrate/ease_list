@@ -602,6 +602,7 @@ function easing.select(eventId, different)
 	end
 
 	local undo = utilitools.files.undo.undo
+	local ctrlSelect = utilitools.files.ctrl_select.ctrlSelect
 	local easeSelected = {}
 	local easeNotSelected = {}
 	local totalSelected = {}
@@ -638,7 +639,7 @@ function easing.select(eventId, different)
 		local i = 0
 		for _, event in pairs(t) do
 			i = i + 1
-			cs:beattoolsCtrlSelect(event.event, true)
+			ctrlSelect.ctrlSelect(event.event)
 		end
 	end
 	if atLeastPartiallySelected then
@@ -663,7 +664,7 @@ function easing.select(eventId, different)
 			if cs.p then cs.p:hurtPulse() end
 		else
 			if event then
-				cs:beattoolsCtrlSelect(event, true)
+				ctrlSelect.ctrlSelect(event)
 				cs.editorBeat = event.time
 			else
 				modwarn(mod, "NO EVENT", count.index, count.total, eventId, different)

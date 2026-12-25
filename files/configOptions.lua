@@ -54,6 +54,20 @@ return {
 		tooltips = { short = "Rounds to the third decimal" },
 		default = true
 	},
+	easeListUsedVars = {
+		type = "bool",
+		name = "Hide Unused Vars Eases",
+		tooltips = { short = "Hides the 100 vars eases if unused" },
+		default = true
+	},
+
+	easeCurrentValues = {
+		type = "bool",
+		name = "Current ease value",
+		tooltips = { short = "Reveals the current value for the selected ease" },
+		default = true,
+		off = false
+	},
 
 	logNewEases = {
 		type = "bool",
