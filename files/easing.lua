@@ -106,7 +106,7 @@ local easing = {
 			different = "color", parallel = true, duration = { r = true, g = true, b = true }, start = false,
 			params = { r = true, g = true, b = true },
 			default = function(different)
-				local v = ({ [0] = 255, [1] = 127, [2] = 191 })[different] or 0
+				local v = ({ [0] = 255, [1] = 0, [2] = 127, [3] = 191 })[different] or 0
 				return { r = v, g = v, b = v }
 			end
 		},

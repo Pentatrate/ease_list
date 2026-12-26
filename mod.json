@@ -1,7 +1,7 @@
 {
 	"id": "ease_list",
 	"name": "Ease List",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"author": "Pentatrate",
 	"description": "Show a list of current ease values.",
 	"config": {},

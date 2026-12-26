@@ -11,8 +11,7 @@ utilitools.try(mod, function()
 			if not ({ table = true, boolean = true, number = true, ["nil"] = true })[type(v)] then return end
 			if ({
 				class = true,
-				__index = true,
-				_controls = true
+				__index = true
 			})[k] then return end
 
 			local path = prev .. (prev == "" and "" or ".") .. k

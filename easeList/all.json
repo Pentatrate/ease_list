@@ -310,22 +310,6 @@
 	"maxCombo": 0,
 	"outlineOnlyHUD": -1,
 
-	"p.faceIndex.:3": 4,
-	"p.faceIndex.><": 5,
-	"p.faceIndex.angry": 3,
-	"p.faceIndex.happy": 2,
-	"p.faceIndex.idle": 0,
-	"p.faceIndex.miss": 1,
-
-	"p.faceIndex.closed": 6,
-	"p.faceIndex.dots": 11,
-	"p.faceIndex.halfclosed": 7,
-	"p.faceIndex.sad": 9,
-	"p.faceIndex.spiral": 13,
-	"p.faceIndex.unimpressed": 10,
-	"p.faceIndex.wink": 12,
-	"p.faceIndex.xx": 8,
-
 	"p.time": 0,
 	"p.useFaceStencil": false,
 
