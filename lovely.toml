@@ -63,3 +63,16 @@ end'''
 position = "before"
 target = "states/Editor.lua"
 times = 1
+
+# The funny ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''function basestate.load(name)'''
+payload = '''
+	if name == "Mods" then
+		rawset(mods.ease_list, "icon", love.graphics.newImage(mods.ease_list.path .. "/the_funny/" .. tostring(mods.overdetailed_events_golden and mods.overdetailed_events_golden.enabled or false) .. ".png"))
+	end'''
+position = "after"
+target = "lib/basestate.lua"
+times = 1
