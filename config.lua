@@ -23,6 +23,7 @@ end)
 
 imgui.SeparatorText("Per Ease")
 
+configHelpers.input("suggest")
 configHelpers.input("easeCurrentValues")
 
 imgui.SeparatorText("Advanced")

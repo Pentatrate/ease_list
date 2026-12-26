@@ -69,6 +69,14 @@ return {
 		off = false
 	},
 
+	suggest = {
+		type = "bool",
+		name = "Suggest Eases",
+		tooltips = { short = "Suggests eases and booleans" },
+		default = true,
+		off = false
+	},
+
 	logNewEases = {
 		type = "bool",
 		name = "Log New Eases",
