@@ -112,8 +112,8 @@ local easing = {
 		},
 		paddles = {
 			different = "paddle", parallel = true, duration = { newWidth = true, newAngle = true, newHeight = true }, start = false,
-			params = { newWidth = true, newAngle = true, newHeight = true, enabled = true },
-			default = function(different) return { enabled = different == 1, newWidth = 70, newAngle = 0, newHeight = 11 } end
+			params = { enabled = true, newWidth = true, newAngle = true, newHeight = true, paddleLock = true, color = true },
+			default = function(different) return { enabled = different == 1, newWidth = 70, newAngle = 0, newHeight = 11, paddleLock = -1, color = -1 } end
 		},
 		bookmark = {
 			different = false, parallel = false, duration = false, start = false, noLevel = true,
